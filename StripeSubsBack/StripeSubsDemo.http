@@ -1,0 +1,61 @@
+@StripeSubsDemo_HostAddress = http://localhost:5249
+
+### Crear customer
+POST {{StripeSubsDemo_HostAddress}}/api/stripe/create-customer
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "email": "test@example.com"
+}
+
+### Crear subscription
+POST {{StripeSubsDemo_HostAddress}}/api/stripe/create-subscription
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "stripeCustomerId": "cus_xxxxxxx",
+  "priceId": "price_xxxxxxx"
+}
+
+### Cancelar subscription
+POST {{StripeSubsDemo_HostAddress}}/api/stripe/cancel-subscription
+Content-Type: application/json
+
+{
+  "subscriptionId": "sub_xxxxxxx",
+  "atPeriodEnd": true
+}
+
+### Obtener estado de subscription
+GET {{StripeSubsDemo_HostAddress}}/api/stripe/subscriptions/sub_xxxxxxx
+Accept: application/json
+
+### Historial de pagos
+GET {{StripeSubsDemo_HostAddress}}/api/stripe/customers/cus_xxxxxxx/payments?limit=20
+Accept: application/json
+
+### Cambiar plan
+PUT {{StripeSubsDemo_HostAddress}}/api/stripe/subscription/plan
+Content-Type: application/json
+
+{
+  "subscriptionId": "sub_xxxxxxx",
+  "newPriceId": "price_newxxxxx",
+  "prorate": true
+}
+
+### Reintentar pago de invoice
+POST {{StripeSubsDemo_HostAddress}}/api/stripe/invoices/retry-payment
+Content-Type: application/json
+
+{
+  "invoiceId": "in_xxxxxxx"
+}
+
+### Webhook Stripe
+POST {{StripeSubsDemo_HostAddress}}/api/stripe/webhook
+Content-Type: application/json
+
+{}

@@ -1,0 +1,11 @@
+# Ignorar configuraciones sensibles
+appsettings.json
+appsettings.Development.json
+
+# Ignorar binarios de .NET
+bin/
+obj/
+
+# Ignorar Angular build
+dist/
+node_modules/
